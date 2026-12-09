@@ -79,7 +79,7 @@ update_ppm_snapshot <- function(cooldown = 3, prompt = rlang::is_interactive()) 
 #' check_renv(update = FALSE)
 #' }
 #' @export
-check_renv <- function(update = rlang::is_interactive(), cooldown = 7) {
+check_renv <- function(update = rlang::is_interactive(), cooldown = 3) {
   checkmate::assert_flag(update)
 
   writeLines("renv::status()")

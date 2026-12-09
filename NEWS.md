@@ -1,3 +1,7 @@
+# rdev 1.19.11
+
+* Set default `cooldown` in `check_renv()` to 3, to match `update_ppm_snapshot()`
+
 # rdev 1.19.10
 
 * Updated GitHub Actions to use [lockfiles](https://github.blog/changelog/2026-10-28-github-actions-workflow-lockfiles-are-generally-available/) (update `gh actions-lock`)
