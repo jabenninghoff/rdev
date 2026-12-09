@@ -14,7 +14,7 @@ check_renv(update = rlang::is_interactive(), cooldown = 3)
 \description{
 Runs \code{\link[renv:renv-package]{renv}} \code{\link[renv:status]{status()}}, \code{\link[renv:clean]{clean()}},
 \code{\link[renv:vulns]{vulns()}} (using \code{\link[=renv_vulns]{renv_vulns()}}), and optionally
-\code{\link[renv:update]{update()}}
+\code{\link[=update_ppm_snapshot]{update_ppm_snapshot()}} and \code{\link[renv:update]{update()}}.
 }
 \examples{
 \dontrun{
