@@ -68,7 +68,7 @@ update_ppm_snapshot <- function(cooldown = 3, prompt = rlang::is_interactive()) 
 #'
 #' Runs [`renv`][renv::renv-package] [`status()`][renv::status()], [`clean()`][renv::clean()],
 #'   [`vulns()`][renv::vulns()] (using [renv_vulns()]), and optionally
-#'   [`update()`][renv::update()]
+#'   [update_ppm_snapshot()] and [`update()`][renv::update()].
 #'
 #' @inheritParams update_ppm_snapshot cooldown
 #' @param update run [renv::update()]

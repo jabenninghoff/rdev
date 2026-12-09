@@ -1,3 +1,7 @@
+# rdev 1.19.12
+
+* Updated docs for `check_renv()`
+
 # rdev 1.19.11
 
 * Set default `cooldown` in `check_renv()` to 3, to match `update_ppm_snapshot()`
