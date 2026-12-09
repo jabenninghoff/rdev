@@ -244,10 +244,10 @@ ci()
 #> * creating vignettes ... OK
 #> * checking for LF line-endings in source and make files and shell scripts
 #> * checking for empty or unneeded directories
-#> * building ‘rdev_1.19.11.tar.gz’
+#> * building ‘rdev_1.19.12.tar.gz’
 #> 
 #> ── R CMD check ─────────────────────────────────────────────────────────────────
-#> * using log directory ‘/private/var/folders/vn/cw5f9gws42v9m8mdsds_zbl00000gp/T/RtmppfMqk3/file7ef16ce337c9/rdev.Rcheck’
+#> * using log directory ‘/private/var/folders/vn/cw5f9gws42v9m8mdsds_zbl00000gp/T/RtmpIbKFzZ/filea57c7b6fd84/rdev.Rcheck’
 #> * using R version 4.6.2 (2026-10-29)
 #> * using platform: aarch64-apple-darwin23
 #> * R was compiled by
@@ -255,10 +255,10 @@ ci()
 #>     GNU Fortran (GCC) 14.2.0
 #> * running under: macOS Sequoia 15.8.3
 #> * using session charset: UTF-8
-#> * current time: 2026-12-09 20:38:19 UTC
+#> * current time: 2026-12-09 21:22:54 UTC
 #> * using option ‘--no-manual’
 #> * checking for file ‘rdev/DESCRIPTION’ ... OK
-#> * this is package ‘rdev’ version ‘1.19.11’
+#> * this is package ‘rdev’ version ‘1.19.12’
 #> * package encoding: UTF-8
 #> * checking package namespace information ... OK
 #> * checking package dependencies ... OK
@@ -311,10 +311,9 @@ ci()
 #> * checking package vignettes ... OK
 #> * checking re-building of vignette outputs ... OK
 #> * DONE
-#> 
 #> Status: OK
-#> ── R CMD check results ─────────────────────────────────────── rdev 1.19.11 ────
-#> Duration: 34s
+#> ── R CMD check results ─────────────────────────────────────── rdev 1.19.12 ────
+#> Duration: 34.7s
 #> 
 #> 0 errors ✔ | 0 warnings ✔ | 0 notes ✔
 ```
