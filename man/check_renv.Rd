@@ -4,7 +4,7 @@
 \alias{check_renv}
 \title{Check renv}
 \usage{
-check_renv(update = rlang::is_interactive(), cooldown = 7)
+check_renv(update = rlang::is_interactive(), cooldown = 3)
 }
 \arguments{
 \item{update}{run \code{\link[renv:update]{renv::update()}}}
