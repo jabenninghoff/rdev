@@ -11,7 +11,8 @@ use_codecov(prompt = FALSE)
 }
 \description{
 Install code coverage with \code{\link[usethis:use_coverage]{usethis::use_coverage(type = "codecov")}},
-\code{DT} package for \code{\link[covr:report]{covr::report()}}, and rdev GitHub action \code{test-coverage.yaml}.
+\code{DT} package for \code{\link[covr:report]{covr::report()}}, rdev GitHub action \code{test-coverage.yaml}, and
+\code{dependabot.yml}.
 }
 \details{
 Because \code{\link[=use_rdev_package]{use_rdev_package()}}, \code{\link[=use_analysis_package]{use_analysis_package()}} and \code{use_codecov()} all modify README.Rmd,

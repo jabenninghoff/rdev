@@ -134,7 +134,6 @@ upkeep_checklist <- function(last_upkeep = last_upkeep_year()) { # nolint: cyclo
         desc::desc_has_dep("dplyr")
       ),
       todo("`rdev::use_rprofile()`"),
-      todo("`rdev::use_codecov()`", length(fs::dir_ls("R")) > 1),
       todo("`rdev::use_lintr()`"),
       todo(
         "Update `renv/settings.json` for renv 1.2.4: `renv::settings$bioconductor.enabled(TRUE)`"
@@ -146,6 +145,16 @@ upkeep_checklist <- function(last_upkeep = last_upkeep_year()) { # nolint: cyclo
       "```r",
       'renv::init(settings = list(snapshot.type = "implicit", snapshot.dev = TRUE))',
       "```",
+      ""
+    )
+  }
+  if (last_upkeep <= 2027 && getOption("rdev.github.actions", default = TRUE)) {
+    bullets <- c(
+      bullets,
+      "### 2027",
+      "",
+      todo("`rdev::use_rdev_actions()`", getOption("rdev.github.actions", default = TRUE)),
+      todo("`rdev::use_codecov()`", length(fs::dir_ls("R")) > 1),
       ""
     )
   }

@@ -18,7 +18,7 @@ test_that("use_upkeep_issue validates arguments", {
 
 # upkeep_checklist
 
-base_length <- 56
+base_length <- 60
 
 test_that("upkeep_checklist is expected length for first upkeep", {
   usethis::ui_silence(local_temppkg(type = "rdev"))
@@ -70,6 +70,11 @@ test_that("upkeep_checklist is expected length for first upkeep", {
 
   mockery::stub(upkeep_checklist, "renv::settings$snapshot.dev", TRUE)
   expect_length(upkeep_checklist(), base_length - 2)
+
+  expect_length(
+    withr::with_options(list(rdev.github.actions = FALSE), upkeep_checklist()),
+    base_length - 7
+  )
 })
 
 test_that("upkeep_checklist is expected length for last upkeep year", {
@@ -86,4 +91,5 @@ test_that("upkeep_checklist is expected length for last upkeep year", {
   expect_length(upkeep_checklist(2025), base_length - 15)
   expect_length(upkeep_checklist(2026), base_length - 28)
   expect_length(upkeep_checklist(2027), base_length - 43)
+  expect_length(upkeep_checklist(2028), base_length - 47)
 })

@@ -16,15 +16,18 @@ test_that("inst/templates match rdev package locally", {
   # TODO.md
   # _metadata.yml
   # _quarto.yml
+  # analysis.qmd
   # changelog.qmd
+  # dependabot.yml
+  expect_identical(readLines("inst/templates/dependabot.yml"), readLines(".github/dependabot.yml"))
+
   # extra.css
   expect_identical(readLines("inst/templates/extra.css"), readLines("pkgdown/extra.css"))
 
-  # index.qmd
-
-  # gitignore
-  gir <- readLines("inst/templates/gitattributes-rdev")
+  # gitattributes-analysis
+  # gitattributes-rdev
   gia <- readLines("inst/templates/gitattributes-analysis")
+  gir <- readLines("inst/templates/gitattributes-rdev")
   expect_identical(
     gia,
     append(
@@ -35,6 +38,7 @@ test_that("inst/templates match rdev package locally", {
   )
   expect_identical(gir, readLines(".gitattributes", n = length(gir)))
 
+  # index.qmd
   # lintr
   ln <- readLines("inst/templates/lintr")
   expect_identical(ln, readLines("tests/testthat/test-ci/lintr_test_config"))
