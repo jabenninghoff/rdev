@@ -42,6 +42,7 @@ reference:
     - use_gitattributes
     - use_lintr
     - use_package_r
+    - use_rdev_actions
     - use_rdev_package
     - use_rdev_pkgdown
     - use_rprofile

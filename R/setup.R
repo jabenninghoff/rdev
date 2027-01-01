@@ -116,7 +116,8 @@ use_spelling <- function(lang = "en-US", prompt = FALSE) {
 #' Use rdev code coverage
 #'
 #' Install code coverage with [`usethis::use_coverage(type = "codecov")`][usethis::use_coverage()],
-#'   `DT` package for [covr::report()], and rdev GitHub action `test-coverage.yaml`.
+#'   `DT` package for [covr::report()], rdev GitHub action `test-coverage.yaml`, and
+#'   `dependabot.yml`.
 #'
 #' Because [use_rdev_package()], [use_analysis_package()] and `use_codecov()` all modify README.Rmd,
 #'   `use_codecov()` must be run last or its changes will be overwritten. `use_codecov()` is not run
@@ -140,6 +141,7 @@ use_codecov <- function(prompt = FALSE) {
       usethis::use_github_action(
         url = "https://github.com/jabenninghoff/rdev/blob/main/.github/workflows/test-coverage.yaml"
       )
+      usethis::use_template("dependabot.yml", save_as = ".github/dependabot.yml", package = "rdev")
     }
   }
   usethis::use_package("covr", type = "Suggests")
@@ -391,6 +393,27 @@ gh_repo_private <- function(owner, repo) {
   gh_json$private
 }
 
+#' Use rdev GitHub Actions
+#'
+#' Install (or update) base rdev GitHub Actions with [usethis::use_github_action()] and
+#'   `dependabot.yml` with [usethis::use_template()].
+#'
+#' `use_rdev_actions()` ignores `rdev.github.actions`.
+#'
+#' @export
+use_rdev_actions <- function() {
+  usethis::use_github_action(
+    url = "https://github.com/jabenninghoff/rdev/blob/main/.github/workflows/R-CMD-check.yaml"
+  )
+  usethis::use_github_action(
+    url = "https://github.com/jabenninghoff/rdev/blob/main/.github/workflows/lint.yaml"
+  )
+  usethis::use_github_action(
+    url = "https://github.com/jabenninghoff/rdev/blob/main/.github/workflows/missing-deps.yaml"
+  )
+  usethis::use_template("dependabot.yml", save_as = ".github/dependabot.yml", package = "rdev")
+}
+
 #' Use rdev package conventions
 #'
 #' Add rdev templates and settings within the active package. Normally invoked when first setting
@@ -416,15 +439,7 @@ use_rdev_package <- function(quiet = TRUE) {
   use_lintr()
   use_package_r()
   if (getOption("rdev.github.actions", default = TRUE)) {
-    usethis::use_github_action(
-      url = "https://github.com/jabenninghoff/rdev/blob/main/.github/workflows/R-CMD-check.yaml"
-    )
-    usethis::use_github_action(
-      url = "https://github.com/jabenninghoff/rdev/blob/main/.github/workflows/lint.yaml"
-    )
-    usethis::use_github_action(
-      url = "https://github.com/jabenninghoff/rdev/blob/main/.github/workflows/missing-deps.yaml"
-    )
+    use_rdev_actions()
   }
   use_todo()
   usethis::use_news_md()

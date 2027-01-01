@@ -25,10 +25,14 @@ test_that("rdev.codecov option skips installation of codecov.io components", {
   mockery::stub(
     use_codecov, "usethis::use_github_action", function(url) writeLines("use_github_action")
   )
+  mockery::stub(
+    use_codecov, "usethis::use_template",
+    function(template, save_as, package) writeLines("use_template")
+  )
   mockery::stub(use_codecov, "usethis::use_package", u_pack)
 
   cov_out <- "use_coverage\\nupdate_wordlist\\nsort_rbuildignore\\n"
-  gha_out <- "use_github_action\\n"
+  gha_out <- "use_github_action\\nuse_template\\n"
   use_out <- "package = 'covr', type ='Suggests'\\npackage = 'DT', type ='Suggests'"
 
   expect_output(

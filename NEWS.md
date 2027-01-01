@@ -1,3 +1,9 @@
+# rdev 1.20.0
+
+* Added function `use_rdev_actions()`, which installs or updates base rdev GitHub Actions (regardless of `rdev.github.actions`) and `dependabot.yml`
+
+* Updated `use_codecov()` to also install `dependabot.yml`
+
 # rdev 1.19.12
 
 * Updated docs for `check_renv()`
