@@ -148,13 +148,15 @@ upkeep_checklist <- function(last_upkeep = last_upkeep_year()) { # nolint: cyclo
       ""
     )
   }
-  if (last_upkeep <= 2027 && getOption("rdev.github.actions", default = TRUE)) {
+  has_r_files <- length(fs::dir_ls("R")) > 1
+  uses_actions <- getOption("rdev.github.actions", default = TRUE)
+  if (last_upkeep <= 2027 && (uses_actions || has_r_files)) {
     bullets <- c(
       bullets,
       "### 2027",
       "",
-      todo("`rdev::use_rdev_actions()`", getOption("rdev.github.actions", default = TRUE)),
-      todo("`rdev::use_codecov()`", length(fs::dir_ls("R")) > 1),
+      todo("`rdev::use_rdev_actions()`", uses_actions),
+      todo("`rdev::use_codecov()`", has_r_files),
       ""
     )
   }
