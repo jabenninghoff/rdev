@@ -4,6 +4,8 @@
 
 * Updated `use_codecov()` to also install `dependabot.yml`
 
+* 2027 Upkeep
+
 # rdev 1.19.12
 
 * Updated docs for `check_renv()`

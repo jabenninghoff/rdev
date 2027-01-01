@@ -47,7 +47,7 @@ brew install --cask r-rig-app
 ```
 
 Then install desired versions of R. The following installs R 4.1 through 4.6 on ARM based macs
-(as of 2026-07-26):
+(as of 2027-01-01):
 
 ```sh
 rig install oldrel/5 --without-pak
