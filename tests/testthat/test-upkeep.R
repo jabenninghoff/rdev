@@ -73,7 +73,7 @@ test_that("upkeep_checklist is expected length for first upkeep", {
 
   expect_length(
     withr::with_options(list(rdev.github.actions = FALSE), upkeep_checklist()),
-    base_length - 7
+    base_length - 3
   )
 })
 
