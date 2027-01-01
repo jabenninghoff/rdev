@@ -5,17 +5,17 @@ version: 'v0.0.3'
 workflows:
     '.github/workflows/R-CMD-check.yaml':
         - 'actions/checkout@v7.0.1'
-        - 'r-lib/actions@v2.14.0'
+        - 'r-lib/actions@v2.14.1'
     '.github/workflows/lint.yaml':
         - 'actions/checkout@v7.0.1'
-        - 'r-lib/actions@v2.14.0'
+        - 'r-lib/actions@v2.14.1'
     '.github/workflows/missing-deps.yaml':
         - 'actions/checkout@v7.0.1'
-        - 'r-lib/actions@v2.14.0'
+        - 'r-lib/actions@v2.14.1'
     '.github/workflows/test-coverage.yaml':
         - 'actions/checkout@v7.0.1'
         - 'actions/upload-artifact@v7.0.2'
-        - 'r-lib/actions@v2.14.0'
+        - 'r-lib/actions@v2.14.1'
 dependencies:
     'actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae':
         ref: 'v5.0.5'
@@ -37,9 +37,9 @@ dependencies:
         commit: 'sha1-cf430e030ddbb5b0abf93d22962f4752f3646cd9'
         owner_id: 44036562
         repo_id: 192625955
-    'r-lib/actions@v2.14.0':
-        ref: 'v2.14.0'
-        commit: 'sha1-f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05'
+    'r-lib/actions@v2.14.1':
+        ref: 'v2.14.1'
+        commit: 'sha1-1e03434f9fdf4224c0fdecbfa86c12cc9505979a'
         owner_id: 22618716
         repo_id: 214215524
         uses:
